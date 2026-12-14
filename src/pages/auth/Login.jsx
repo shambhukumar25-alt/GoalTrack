@@ -8,11 +8,10 @@ import { Loading } from '../../components/ui/States'
 const CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID
 
 function loginMessage(e) {
-  const byCode = {
-    DOMAIN_NOT_ALLOWED: 'Use a verified @navgurukul.org account to sign in.',
-    USER_NOT_REGISTERED: 'This account is not registered. Contact an administrator.',
-    USER_INACTIVE: 'Your account is inactive. Contact an administrator.',
-  }
+ const byCode = {
+  USER_NOT_REGISTERED: 'This account is not registered. Contact an administrator.',
+  USER_INACTIVE: 'Your account is inactive. Contact an administrator.',
+}
   return byCode[e.code] || e.message || 'Sign-in failed.'
 }
 
@@ -68,7 +67,7 @@ export default function Login() {
         <div className="card w-full max-w-sm text-center">
           <Target size={44} className="mx-auto text-gold" />
           <h1 className="mt-3 text-2xl font-bold">GoalTrack</h1>
-          <p className="mt-1 mb-6 text-sm text-muted">Sign in with your @navgurukul.org account</p>
+          <p className="mt-1 mb-6 text-sm text-muted">Sign in with your @emai.com</p>
           {loading && <p role="status" className="mb-4 text-sm text-muted">Checking your session…</p>}
           {(error || bootError || expired) && (
             <p role="alert" className="mb-4 rounded-lg border border-red-500/50 bg-red-500/10 p-3 text-sm text-red-300">
